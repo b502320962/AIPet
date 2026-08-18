@@ -1,0 +1,34 @@
+<h2>整体架构</h2>
+<div class="mockup" style="margin:16px 0">
+  <div class="mockup-header">AI Pet 架构图</div>
+  <div class="mockup-body" style="padding:24px;background:#1a1a2e;border-radius:0 0 8px 8px">
+    <div style="display:flex;flex-direction:column;gap:16px;align-items:center">
+      <div style="background:#667eea;color:white;padding:12px 24px;border-radius:8px;font-weight:bold">Electron 主进程</div>
+      <div style="color:#667">↓ IPC</div>
+      <div style="background:#f0f4ff;padding:16px;border-radius:8px;border:2px solid #667eea;width:100%">
+        <h3 style="margin:0 0 8px">渲染进程（透明窗口）</h3>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;font-size:12px">
+          <div style="background:white;padding:8px;border-radius:4px;text-align:center">🐱 Live2D 宠物渲染<br><span style="color:#999">pixi-live2d</span></div>
+          <div style="background:white;padding:8px;border-radius:4px;text-align:center">💬 气泡 & 聊天UI<br><span style="color:#999">Vue 3</span></div>
+          <div style="background:white;padding:8px;border-radius:4px;text-align:center">🎮 交互逻辑<br><span style="color:#999">Pinia Store</span></div>
+        </div>
+      </div>
+      <div style="color:#667">↓ fetch</div>
+      <div style="background:#ff6b6b;color:white;padding:12px 24px;border-radius:8px">DeepSeek AI API</div>
+    </div>
+    <div style="margin-top:16px;background:#f0f4ff;padding:12px;border-radius:8px;font-size:13px">
+      <strong>桌面特性：</strong>窗口透明、置顶、可拖拽移动、系统托盘（隐藏/显示）、开机自启
+    </div>
+  </div>
+</div>
+
+<p style="margin-top:12px">核心技术栈：</p>
+<ul>
+  <li><strong>Electron 33</strong> — 桌面应用框架，透明窗口、托盘、自启动</li>
+  <li><strong>Vue 3 + Pinia</strong> — 前端UI和状态管理</li>
+  <li><strong>PixiJS + @guansss/pixi-live2d-display</strong> — Live2D 渲染</li>
+  <li><strong>DeepSeek API</strong> — AI 对话</li>
+  <li><strong>localStorage</strong> — 本地持久化（心情值/互动记录/对话历史）</li>
+</ul>
+
+<p>这个架构是否符合你的预期？</p>

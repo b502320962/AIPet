@@ -1,0 +1,64 @@
+<h2>技术架构方案</h2>
+<p class="subtitle">桌面宠物的窗口和进程组织方式，决定了开发复杂度和用户体验。点击选择。</p>
+
+<div class="cards">
+  <div class="card" data-choice="A" onclick="toggleSelect(this)">
+    <div class="card-image" style="height:200px;display:flex;align-items:center;justify-content:center;background:#f0f4ff;border-radius:8px;padding:16px">
+      <div style="text-align:center">
+        <div style="font-size:48px">🐱</div>
+        <div style="font-size:12px;color:#666;margin-top:4px">单一透明窗口</div>
+        <div style="font-size:12px;color:#666">Live2D + 气泡 + 聊天</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>方案A：单窗口一体化（推荐）</h3>
+      <p>一个透明窗口同时承载宠物（Live2D）、气泡对话、完整聊天界面。点击气泡/宠物切换状态。</p>
+      <div class="pros-cons" style="margin-top:8px">
+        <div class="pros"><h4>优点</h4><ul><li>最简单，一个窗口搞定一切</li><li>符合Q宠经典体验</li><li>进程少、资源占用低</li><li>开发量最小</li></ul></div>
+        <div class="cons"><h4>缺点</h4><ul><li>聊天窗口展开时可能遮挡宠物</li><li>复杂UI布局需要仔细设计</li></ul></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" data-choice="B" onclick="toggleSelect(this)">
+    <div class="card-image" style="height:200px;display:flex;align-items:center;justify-content:center;background:#f0f4ff;border-radius:8px;padding:16px">
+      <div style="display:flex;gap:16px;text-align:center">
+        <div>
+          <div style="font-size:48px">🐱</div>
+          <div style="font-size:11px;color:#666">宠物窗口</div>
+        </div>
+        <div style="font-size:24px;align-self:center">+</div>
+        <div>
+          <div style="font-size:48px">💬</div>
+          <div style="font-size:11px;color:#666">聊天窗口</div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>方案B：双窗口分离</h3>
+      <p>宠物窗口（小、透明、置顶）常驻桌面；点击宠物弹出独立聊天窗口（大、可拖拽）。</p>
+      <div class="pros-cons" style="margin-top:8px">
+        <div class="pros"><h4>优点</h4><ul><li>宠物始终可见，不被聊天遮挡</li><li>聊天窗口可以更大更舒适</li><li>职责分离，代码更清晰</li></ul></div>
+        <div class="cons"><h4>缺点</h4><ul><li>两个窗口间需IPC通信</li><li>窗口管理更复杂</li><li>开发量增加约30%</li></ul></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" data-choice="C" onclick="toggleSelect(this)">
+    <div class="card-image" style="height:200px;display:flex;align-items:center;justify-content:center;background:#f0f4ff;border-radius:8px;padding:16px">
+      <div style="text-align:center">
+        <div style="font-size:48px">🐱💬</div>
+        <div style="font-size:12px;color:#666;margin-top:4px">Electron壳 + 本地WebApp</div>
+        <div style="font-size:12px;color:#666">独立HTTP服务</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>方案C：本地WebApp + Electron壳</h3>
+      <p>本地跑一个HTTP服务处理游戏逻辑，Electron只做窗口壳，前端用Web技术实现。可以脱离Electron直接用浏览器调试。</p>
+      <div class="pros-cons" style="margin-top:8px">
+        <div class="pros"><h4>优点</h4><ul><li>开发调试最方便（浏览器直接看）</li><li>前后端完全分离</li><li>未来可做网页版</li></ul></div>
+        <div class="cons"><h4>缺点</h4><ul><li>多一层网络抽象，延迟增加</li><li>系统集成（托盘/自启）需额外处理</li><li>整体复杂度最高</li></ul></div>
+      </div>
+    </div>
+  </div>
+</div>

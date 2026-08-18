@@ -1,0 +1,44 @@
+<h2>宠物形象方向</h2>
+<p class="subtitle">选一个你喜欢的整体风格方向（具体动物/长相后续都能调整，这里只定风格基调）。点击卡片选择。</p>
+
+<div class="cards">
+  <div class="card" data-choice="pixel" onclick="toggleSelect(this)">
+    <div class="card-image" style="height:180px;overflow:hidden">
+      <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=cute%20pixel%20art%20penguin%20mascot%20character%2C%20retro%208-bit%20game%20style%2C%20transparent%20background%2C%20kawaii&image_size=square" style="width:100%;height:100%;object-fit:cover" alt="像素风企鹅">
+    </div>
+    <div class="card-body">
+      <h3>像素风 · 复古Q宠</h3>
+      <p>8-bit游戏质感，怀旧Q宠味道。实现最简单（精灵图帧动画），文件小。</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="flat" onclick="toggleSelect(this)">
+    <div class="card-image" style="height:180px;overflow:hidden">
+      <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=flat%20modern%20cartoon%20cat%20mascot%2C%20simple%20vector%20style%2C%20cute%2C%20transparent%20background%2C%20kawaii&image_size=square" style="width:100%;height:100%;object-fit:cover" alt="扁平猫">
+    </div>
+    <div class="card-body">
+      <h3>扁平卡通 · 现代风</h3>
+      <p>矢量扁平风，干净清爽。用SVG实现，缩放无损、动画用CSS/Lottie。</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="3d" onclick="toggleSelect(this)">
+    <div class="card-image" style="height:180px;overflow:hidden">
+      <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=3D%20chibi%20shiba%20inu%20dog%20mascot%2C%20soft%20render%2C%20cute%2C%20transparent%20background%2C%20kawaii&image_size=square" style="width:100%;height:100%;object-fit:cover" alt="3D柴犬">
+    </div>
+    <div class="card-body">
+      <h3>3D质感 · 软萌</h3>
+      <p>3D渲染软萌质感，最有"玩具感"。需序列帧/PNG图集，资源体积较大。</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="anime" onclick="toggleSelect(this)">
+    <div class="card-image" style="height:180px;overflow:hidden">
+      <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=anime%20style%20cute%20fairy%20spirit%20mascot%2C%20hand%20drawn%2C%20transparent%20background%2C%20kawaii&image_size=square" style="width:100%;height:100%;object-fit:cover" alt="二次元精灵">
+    </div>
+    <div class="card-body">
+      <h3>二次元 · 精灵系</h3>
+      <p>手绘二次元，角色感强、有灵性。需美术资源或AI生成立绘。</p>
+    </div>
+  </div>
+</div>

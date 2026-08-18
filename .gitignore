@@ -1,0 +1,36 @@
+# 依赖
+node_modules/
+
+# 构建产物
+dist/
+release/
+release2/
+release3/
+release4/
+release*.exe
+*.exe.map
+
+# 日志与临时
+*.log
+.temp/
+.superpowers/brainstorm/*/state/
+
+# 本地设置（含 API Key 等敏感信息）
+settings.json
+settings.local.json
+.env
+.env.local
+
+# IDE
+.idea/
+.vscode/*
+!.vscode/settings.json
+*.code-workspace
+
+# 系统
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 调试脚本
+_check_asar.js

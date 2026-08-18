@@ -1,0 +1,72 @@
+<h2>交互与状态设计</h2>
+
+<h3>🖱️ 交互行为</h3>
+<div class="mockup" style="margin:12px 0">
+  <div class="mockup-header">桌面宠物交互流</div>
+  <div class="mockup-body" style="padding:16px;font-size:14px">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+      <div style="background:#e8f5e9;padding:12px;border-radius:6px">
+        <h4 style="margin:0 0 4px">🖐️ 鼠标拖拽</h4>
+        <div style="color:#555;font-size:12px">按住宠物身体任意部位拖拽，窗口跟随移动</div>
+      </div>
+      <div style="background:#e3f2fd;padding:12px;border-radius:6px">
+        <h4 style="margin:0 0 4px">👆 单击宠物</h4>
+        <div style="color:#555;font-size:12px">切换心情表情（开心/撒娇）+ 冒泡打招呼</div>
+      </div>
+      <div style="background:#fff3e0;padding:12px;border-radius:6px">
+        <h4 style="margin:0 0 4px">💬 点击气泡</h4>
+        <div style="color:#555;font-size:12px">展开完整聊天窗口，可与宠物对话</div>
+      </div>
+      <div style="background:#f3e5f5;padding:12px;border-radius:6px">
+        <h4 style="margin:0 0 4px">🍽️ 右键菜单</h4>
+        <div style="color:#555;font-size:12px">喂食/睡眠/清洁/设置/退出等操作</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<h3>📊 状态系统（轻度养成）</h3>
+<table style="width:100%;border-collapse:collapse;margin:12px 0;font-size:13px">
+  <tr style="background:#f0f4ff">
+    <th style="padding:8px;text-align:left">状态值</th>
+    <th style="padding:8px;text-align:left">范围</th>
+    <th style="padding:8px;text-align:left">衰减规则</th>
+    <th style="padding:8px;text-align:left">影响</th>
+  </tr>
+  <tr>
+    <td style="padding:8px;border-bottom:1px solid #eee">😊 心情值</td>
+    <td style="padding:8px;border-bottom:1px solid #eee">0-100</td>
+    <td style="padding:8px;border-bottom:1px solid #eee">每5分钟 -1</td>
+    <td style="padding:8px;border-bottom:1px solid #eee">表情/对话语气/冒泡频率</td>
+  </tr>
+  <tr>
+    <td style="padding:8px;border-bottom:1px solid #eee">🍖 饱腹度</td>
+    <td style="padding:8px;border-bottom:1px solid #eee">0-100</td>
+    <td style="padding:8px;border-bottom:1px solid #eee">每15分钟 -1</td>
+    <td style="padding:8px;border-bottom:1px solid #eee">饿着会不高兴，影响心情</td>
+  </tr>
+  <tr>
+    <td style="padding:8px;border-bottom:1px solid #eee">✨ 清洁度</td>
+    <td style="padding:8px;border-bottom:1px solid #eee">0-100</td>
+    <td style="padding:8px;border-bottom:1px solid #eee">每30分钟 -1</td>
+    <td style="padding:8px;border-bottom:1px solid #eee">太脏会不舒服，影响心情</td>
+  </tr>
+  <tr>
+    <td style="padding:8px">💤 精力值</td>
+    <td style="padding:8px">0-100</td>
+    <td style="padding:8px">每20分钟 -1</td>
+    <td style="padding:8px">低精力会打瞌睡，影响冒泡频率</td>
+  </tr>
+</table>
+
+<h3>💬 主动冒泡规则</h3>
+<div style="background:#f8f9fa;padding:12px;border-radius:6px;font-size:13px">
+  <ul style="margin:0;padding-left:16px">
+    <li>心情正常时：每 30-60 分钟随机冒泡一句话</li>
+    <li>心情低落时：每 15-30 分钟冒泡，内容偏抱怨/撒娇</li>
+    <li>长时间（2小时+）无互动：主动冒泡"主人好久没理我了~"</li>
+    <li>每次冒泡：从预设库选一句 + 调 AI 生成个性化回复</li>
+  </ul>
+</div>
+
+<p>这个交互和状态设计是否合理？</p>

@@ -1,0 +1,50 @@
+<h2>项目结构</h2>
+
+<p>Vue 3 + Electron 的标准目录结构：</p>
+<div class="mockup" style="margin:12px 0">
+  <div class="mockup-header">文件组织</div>
+<pre style="background:#2d2d2d;color:#ccc;padding:16px;border-radius:0 0 8px 8px;margin:0;font-size:12px;line-height:1.6">
+AiPet/
+├── electron/                    # Electron 主进程
+│   ├── main.js                  # 入口：创建窗口、托盘、IPC
+│   ├── tray.js                  # 系统托盘逻辑
+│   └── preload.js               # 预加载脚本（桥接IPC）
+│
+├── src/                         # 渲染进程（Vue 3）
+│   ├── App.vue                  # 根组件
+│   ├── main.js                  # Vue 入口
+│   ├── components/
+│   │   ├── PetStage.vue         # 🐱 Live2D 宠物渲染层
+│   │   ├── BubbleChat.vue       # 💬 气泡对话组件
+│   │   ├── FullChat.vue         # 💬 完整聊天窗口
+│   │   ├── StatusBar.vue        # 📊 状态值显示
+│   │   └── ContextMenu.vue      # 🍽️ 右键菜单
+│   ├── stores/
+│   │   ├── pet.js               # 宠物状态（心情/饱腹/清洁/精力）
+│   │   └── chat.js              # 对话历史
+│   ├── utils/
+│   │   ├── live2d.js            # Live2D 加载封装
+│   │   ├── ai.js                # DeepSeek API 封装
+│   │   └── storage.js           # 本地持久化
+│   └── assets/
+│       └── live2d/              # Live2D 模型文件（免费模型）
+│
+├── index.html                   # HTML 入口
+├── vite.config.js               # Vite 配置
+├── package.json
+└── README.md
+</pre>
+</div>
+
+<h3>关键文件说明</h3>
+<div style="background:#f8f9fa;padding:12px;border-radius:6px;font-size:13px">
+  <p><strong>electron/main.js</strong> — 整个应用的"大脑"：创建透明无边框窗口、初始化托盘、监听 IPC 消息、管理窗口大小切换</p>
+  <p><strong>components/PetStage.vue</strong> — 用 PixiJS 渲染 Live2D 模型，处理点击/拖拽事件，切换表情动画</p>
+  <p><strong>components/BubbleChat.vue</strong> — 飘在宠物头顶的对话气泡，自动显示/隐藏动画</p>
+  <p><strong>components/FullChat.vue</strong> — 完整聊天界面，含对话历史、输入框、发送按钮</p>
+  <p><strong>stores/pet.js</strong> — 宠物状态管理：心情值、衰减计时器、状态变更逻辑</p>
+  <p><strong>utils/ai.js</strong> — DeepSeek API 封装：发送消息、处理流式响应、错误重试</p>
+  <p><strong>utils/live2d.js</strong> — Live2D 模型加载、表情切换、动作触发的封装</p>
+</div>
+
+<p>这个结构是否清晰？</p>

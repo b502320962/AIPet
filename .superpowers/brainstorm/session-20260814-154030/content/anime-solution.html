@@ -1,0 +1,44 @@
+<h2>二次元实现方案（无美术资源）</h2>
+<p class="subtitle">选一个你能接受的方案。每个方案都能做出"二次元感"的桌面宠物。</p>
+
+<div class="options">
+  <div class="option" data-choice="live2d" onclick="toggleSelect(this)">
+    <div class="letter">A</div>
+    <div class="content">
+      <h3>🟢 使用现成免费 Live2D 模型（推荐）</h3>
+      <p>Live2D 是一种让2D立绘"动起来"的技术——有眨眼、呼吸、身体摆动等自然动画。社区有大量免费授权的模型（HiYori、Shizuku、Hiyori等），直接下载即可用。</p>
+      <div class="pros-cons" style="margin-top:8px">
+        <div class="pros"><h4>优点</h4><ul><li>效果最接近真实二次元角色</li><li>自带丰富动画（待机/说话/互动）</li><li>社区活跃，新模型持续产出</li></ul></div>
+        <div class="cons"><h4>注意</h4><ul><li>需遵守模型作者的使用协议</li><li>桌面端需集成 Cubism SDK</li></ul></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="option" data-choice="ai-gen" onclick="toggleSelect(this)">
+    <div class="letter">B</div>
+    <div class="content">
+      <h3>🟡 AI 生成立绘 + CSS 动画</h3>
+      <p>用 AI 图像生成（如你的 text-to-image 接口）生成一张静态二次元立绘，然后用 CSS/SVG 做轻量动画（呼吸、浮动、嘴巴开合等）。</p>
+      <div class="pros-cons" style="margin-top:8px">
+        <div class="pros"><h4>优点</h4><ul><li>角色形象完全自定义（想什么样就什么样）</li><li>只需一张图，资源极轻</li><li>动画纯CSS实现，无外部依赖</li></ul></div>
+        <div class="cons"><h4>注意</h4><ul><li>动画表情丰富度不如Live2D</li><li>每换一次形象需要重新生成</li></ul></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="option" data-choice="chibi-svg" onclick="toggleSelect(this)">
+    <div class="letter">C</div>
+    <div class="content">
+      <h3>🔵 SVG 代码绘制 Q 版二次元</h3>
+      <p>用 SVG 代码直接绘制一个 Q 版（chibi）二次元小角色——圆脑袋、大眼睛、简单身体。所有元素都是矢量路径，可以随意变换颜色、表情、姿势。</p>
+      <div class="pros-cons" style="margin-top:8px">
+        <div class="pros"><h4>优点</h4><ul><li>100% 代码实现，零图片资源</li><li>表情/姿势可程序化改变（真·动态）</li><li>可以随心情改变颜色</li></ul></div>
+        <div class="cons"><h4>注意</h4><ul><li>形象相对简单（Q版路线）</li><li>SVG代码绘制需要一些耐心</li></ul></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section" style="margin-top:24px;padding:12px 16px;background:#f8f9fa;border-radius:8px;border-left:4px solid #667eea">
+  <p class="label" style="margin:0">💡 我的推荐：方案A（Live2D）效果最好，QQ宠物的"动起来"感觉最接近。如果你喜欢完全自定义形象，选方案B。方案C最轻量但形象较简单。</p>
+</div>
